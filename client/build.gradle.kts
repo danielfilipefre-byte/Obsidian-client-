@@ -3,6 +3,10 @@ plugins {
     `maven-publish`
 }
 
+repositories {
+    mavenCentral()
+}
+
 version = property("mod_version") as String
 group = property("maven_group") as String
 base.archivesName.set(property("archives_base_name") as String)

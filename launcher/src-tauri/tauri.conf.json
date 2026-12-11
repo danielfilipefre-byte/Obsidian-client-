@@ -28,6 +28,7 @@
   "bundle": {
     "active": true,
     "targets": "all",
+    "icon": ["icons/icon.png"],
     "category": "Game",
     "shortDescription": "A polished launcher for Obsidian Client"
   }

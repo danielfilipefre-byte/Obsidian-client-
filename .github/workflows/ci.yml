@@ -14,8 +14,8 @@ jobs:
     name: Launcher UI checks
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -33,13 +33,13 @@ jobs:
     name: Tauri Rust boundary
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: launcher/package-lock.json
-      - uses: actions-rust-lang/setup-rust-toolchain@v1
+      - uses: actions-rust-lang/setup-rust-toolchain@v2
       - name: Install Tauri Linux prerequisites
         run: |
           sudo apt-get update
@@ -51,17 +51,37 @@ jobs:
         working-directory: launcher
       - run: npm run build
         working-directory: launcher
-      - run: cargo check --manifest-path launcher/src-tauri/Cargo.toml
+      - name: Check Tauri Rust boundary
+        run: |
+          set +e
+          cargo check --manifest-path launcher/src-tauri/Cargo.toml > /tmp/cargo-check.log 2>&1
+          result=$?
+          tail -n 50 /tmp/cargo-check.log
+          if [ "$result" -ne 0 ]; then
+            message="$(tail -n 35 /tmp/cargo-check.log | python3 -c 'import sys; print(sys.stdin.read().replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"), end="")')"
+            printf '::error title=Cargo check diagnostics::%s\n' "$message"
+          fi
+          exit "$result"
 
   fabric-client:
     name: Fabric client checks
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 21
-      - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew check --no-daemon
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Check Fabric client
         working-directory: client
+        run: |
+          set +e
+          ./gradlew check --no-daemon --stacktrace > /tmp/gradle-check.log 2>&1
+          result=$?
+          tail -n 60 /tmp/gradle-check.log
+          if [ "$result" -ne 0 ]; then
+            message="$(tail -n 40 /tmp/gradle-check.log | python3 -c 'import sys; print(sys.stdin.read().replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"), end="")')"
+            printf '::error title=Gradle check diagnostics::%s\n' "$message"
+          fi
+          exit "$result"
