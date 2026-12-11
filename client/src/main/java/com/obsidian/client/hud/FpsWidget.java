@@ -23,7 +23,7 @@ public final class FpsWidget extends HudWidget {
 
     @Override
     public void tick(MinecraftClient client, long tick) {
-        int current = MinecraftClient.getCurrentFps();
+        int current = client.getCurrentFps();
         if (current != cachedFps) {
             cachedFps = current;
             text = "FPS " + current;
