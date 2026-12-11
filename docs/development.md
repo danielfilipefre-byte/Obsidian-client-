@@ -41,4 +41,4 @@ The initial `check` suite compiles the Fabric mod and verifies its packaged meta
 
 ## CI
 
-`.github/workflows/ci.yml` runs the launcher lint, unit tests, and production UI build, runs the Tauri Rust unit tests and compile check on Ubuntu, and runs the Fabric Gradle checks on Java 21. Platform packaging and signing are intentionally outside this initial scaffold.
+`.github/workflows/ci.yml` runs the launcher lint, unit tests, and production UI build, runs the Tauri Rust unit tests and compile check on Ubuntu, and builds/tests the Fabric JAR on Java 21, including a check that the archive contains `fabric.mod.json`. Platform packaging and signing plans are documented in `release-plan.md`; signed platform installers are not implemented.

@@ -77,9 +77,15 @@ jobs:
         working-directory: client
         run: |
           set +e
-          ./gradlew check --no-daemon --stacktrace --console=plain > /tmp/gradle-check.log 2>&1
+          ./gradlew build --no-daemon --stacktrace --console=plain > /tmp/gradle-check.log 2>&1
           result=$?
           tail -n 60 /tmp/gradle-check.log
+          if [ "$result" -eq 0 ]; then
+            if [ ! -s build/libs/obsidian-client-0.1.0.jar ] || ! jar tf build/libs/obsidian-client-0.1.0.jar | grep -Fxq 'fabric.mod.json'; then
+              echo 'Expected a non-empty Fabric client JAR containing fabric.mod.json.'
+              result=1
+            fi
+          fi
           if [ "$result" -ne 0 ]; then
             diagnostic="$(grep -n -E -B 3 -A 5 'error:|cannot find symbol|What went wrong|Execution failed|FAILED|Could not resolve|BUILD FAILED' /tmp/gradle-check.log | head -n 80)"
             if [ -z "$diagnostic" ]; then diagnostic="$(head -n 100 /tmp/gradle-check.log)"; fi

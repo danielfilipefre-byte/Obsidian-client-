@@ -1,3 +1,4 @@
+use futures_util::StreamExt;
 use keyring::Entry;
 use reqwest::header::CONTENT_TYPE;
 use serde::{Deserialize, Serialize};
@@ -16,6 +17,7 @@ const MINECRAFT_ENTITLEMENTS_URL: &str = "https://api.minecraftservices.com/enti
 const MINECRAFT_PROFILE_URL: &str = "https://api.minecraftservices.com/minecraft/profile";
 const KEYRING_SERVICE: &str = "com.obsidian.client";
 const KEYRING_ACCOUNT: &str = "minecraft-session-v1";
+const MAX_AUTH_RESPONSE_BYTES: usize = 1024 * 1024;
 
 #[derive(Default)]
 pub struct AuthState {
@@ -209,13 +211,38 @@ fn validated_verification_uri(value: &str) -> Result<String, String> {
     Ok(url.to_string())
 }
 
+fn append_auth_chunk(bytes: &mut Vec<u8>, chunk: &[u8]) -> Result<(), String> {
+    if bytes.len().saturating_add(chunk.len()) > MAX_AUTH_RESPONSE_BYTES {
+        return Err("A resposta de autenticação excedeu o limite de tamanho permitido.".to_owned());
+    }
+    bytes.extend_from_slice(chunk);
+    Ok(())
+}
+
+async fn bounded_auth_body(response: reqwest::Response) -> Result<Vec<u8>, String> {
+    if response
+        .content_length()
+        .is_some_and(|length| length > MAX_AUTH_RESPONSE_BYTES as u64)
+    {
+        return Err("A resposta de autenticação excedeu o limite de tamanho permitido.".to_owned());
+    }
+
+    let mut bytes = Vec::new();
+    let mut stream = response.bytes_stream();
+    while let Some(chunk) = stream.next().await {
+        let chunk = chunk
+            .map_err(|_| "A conexão foi interrompida durante a autenticação.".to_owned())?;
+        append_auth_chunk(&mut bytes, &chunk)?;
+    }
+    Ok(bytes)
+}
+
 async fn response_json<T: DeserializeOwned>(response: reqwest::Response, service: &str) -> Result<T, String> {
     if !response.status().is_success() {
         return Err(format!("O serviço de autenticação {service} recusou a solicitação (HTTP {}).", response.status().as_u16()));
     }
-    response
-        .json::<T>()
-        .await
+    let body = bounded_auth_body(response).await?;
+    serde_json::from_slice(&body)
         .map_err(|_| format!("O serviço de autenticação {service} retornou uma resposta inválida."))
 }
 
@@ -292,9 +319,8 @@ pub async fn poll_device_login(state: State<'_, AuthState>) -> Result<Option<Acc
         return Ok(Some(account));
     }
 
-    let oauth_error = response
-        .json::<OAuthError>()
-        .await
+    let body = bounded_auth_body(response).await?;
+    let oauth_error: OAuthError = serde_json::from_slice(&body)
         .map_err(|_| "A Microsoft retornou uma resposta de login inválida.".to_owned())?;
     match oauth_error.error.as_str() {
         "authorization_pending" => Ok(None),
@@ -458,13 +484,21 @@ pub fn sign_out() -> Result<(), String> {
 
 #[cfg(test)]
 mod tests {
-    use super::{validate_client_id, validated_verification_uri};
+    use super::{append_auth_chunk, validate_client_id, validated_verification_uri, MAX_AUTH_RESPONSE_BYTES};
 
     #[test]
     fn client_id_requires_uuid_shape() {
         assert!(validate_client_id("123e4567-e89b-12d3-a456-426614174000").is_ok());
         assert!(validate_client_id("not-a-client-id").is_err());
         assert!(validate_client_id("123e4567-e89b-12d3-a456-426614174000&redirect_uri=evil").is_err());
+    }
+
+    #[test]
+    fn authentication_response_body_is_size_bounded() {
+        let mut body = Vec::new();
+        assert!(append_auth_chunk(&mut body, &vec![b'a'; MAX_AUTH_RESPONSE_BYTES]).is_ok());
+        assert_eq!(body.len(), MAX_AUTH_RESPONSE_BYTES);
+        assert!(append_auth_chunk(&mut body, b"x").is_err());
     }
 
     #[test]

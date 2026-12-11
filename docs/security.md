@@ -10,7 +10,7 @@
 - Microsoft device-code OAuth uses a public-client flow with no embedded client secret. `VITE_MICROSOFT_CLIENT_ID` is public configuration and must be an ID registered for personal Microsoft accounts/device-code flow.
 - The Rust backend exchanges Microsoft credentials through Xbox Live, XSTS, and Minecraft Services, validates the Minecraft entitlement and Java profile, and returns only the account summary to the webview.
 - Session material is stored through the OS keyring. The frontend never receives access/refresh tokens; sign-out removes the local keyring entry. Live login and native keyring behavior still need platform integration tests.
-- Version metadata is fetched over HTTPS from the official Mojang metadata host, size-bounded, and SHA-1-checked against the official manifest. Client-artifact metadata is restricted to HTTPS `*.mojang.com` hosts. The game artifact itself is not downloaded yet.
+- Version metadata is fetched over HTTPS from the official Mojang metadata host, size-bounded, and SHA-1-checked against the official manifest. Authentication provider response bodies are streamed with a 1 MiB cap before JSON parsing. Client-artifact metadata is restricted to HTTPS `*.mojang.com` hosts. The game artifact itself is not downloaded yet.
 - Tauri's webview permission set is limited to core commands plus opening the validated Microsoft device-login URL; there is no arbitrary shell or filesystem command.
 
 ## Required before download/launch support ships

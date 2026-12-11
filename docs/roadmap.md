@@ -26,7 +26,7 @@ This roadmap is incremental; each phase should leave the branch buildable and te
 
 ## Phase 3 — client foundation and features
 
-- [x] Add typed tick/input/render events and a registration/dispatch test suite.
+- [x] Add typed tick/input/render events and a registration/dispatch test suite; verified by CI run `48687553090`.
 - [x] Implement versioned HUD configuration, validation/atomic persistence, and a cached module registry.
 - [x] Deliver a drag/snap HUD editor and FPS/CPS/keystrokes/armor widgets with color settings and layout persistence.
 - [ ] Add sprint, zoom, and perspective features with explicit keybinds and compatibility checks.
@@ -34,7 +34,8 @@ This roadmap is incremental; each phase should leave the branch buildable and te
 
 ## Phase 4 — measured optimization and release readiness
 
-- [ ] Capture reproducible baselines and profiles; prioritize measured bottlenecks.
-- [ ] Test startup, frame-time percentiles, allocation rate, and memory under representative profiles.
-- [ ] Add platform packaging, updater/signing plan, release notes, and security review.
-- [ ] Expand game-version support only with version-specific builds and compatibility tests.
+- [ ] Capture actual reproducible gameplay baselines and profiles; no measurements are published yet because no game runtime/profile is available in CI or this sandbox.
+- [ ] Test startup, frame-time percentiles, allocation rate, and memory under representative profiles; use the procedure in `performance-baseline.md`.
+- [x] Add platform packaging/updater/signing plan, release notes, and source-level security review (`release-plan.md`, `CHANGELOG.md`, `security-review.md`). Actual installers, updater, and cross-platform integration testing remain blocked future work.
+- [x] Bound and unit-test authentication response parsing at 1 MiB as a security-review hardening.
+- [ ] Expand game-version support only with version-specific builds and compatibility tests; current target remains 1.21.1.
