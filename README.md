@@ -6,7 +6,7 @@ Obsidian Client is a planned Minecraft ecosystem with a desktop launcher and a F
 
 ## Stack
 
-- **Launcher:** Rust + Tauri 2, React + TypeScript + Vite; OS-backed secret storage and official Microsoft/Xbox/Minecraft services are planned.
+- **Launcher:** Rust + Tauri 2, React + TypeScript + Vite; Microsoft device-code sign-in through Xbox/Minecraft Services and OS-keyring session storage are implemented in the Phase 2 core.
 - **In-game client:** Fabric mod for Minecraft Java Edition 1.21.1, Java 21, Java implementation, Fabric API and Mixin. Optional Sodium/Iris compatibility; no replacement renderer or invasive patches to their pipelines.
 - **Build:** npm lockfile for the UI; Gradle Kotlin DSL and checked-in Gradle 8.12.1 Wrapper for the mod; Cargo/Tauri for the native shell.
 
@@ -18,7 +18,7 @@ See [the architecture](docs/architecture.md), [security policy](docs/security.md
 - Rust stable and the platform-specific Tauri prerequisites
 - JDK 21 (the client uses its checked-in Gradle Wrapper)
 
-The current sandbox has Node.js/npm, Git, and GitHub CLI available. Java/JDK, Gradle, Rust, and Cargo were not installed during the environment check. The web UI builds and tests locally; native Tauri and Fabric compilation are configured in CI but have not yet been run in this sandbox. The Cargo lockfile should be generated and committed after the first successful Rust build.
+The current sandbox has Node.js/npm, Git, and GitHub CLI available; Java/JDK, Gradle, Rust, and Cargo are not installed locally. The web checks pass locally, and the native Tauri/Fabric builds have now passed in GitHub Actions. CI generates `Cargo.lock` when resolving Rust dependencies, but it is not yet checked in; add it when a Rust toolchain is available in the development environment.
 
 ## Repository layout
 
