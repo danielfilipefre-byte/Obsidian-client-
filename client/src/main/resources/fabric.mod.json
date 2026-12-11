@@ -10,6 +10,9 @@
       "com.obsidian.client.ObsidianClient"
     ]
   },
+  "mixins": [
+    "obsidian-client.mixins.json"
+  ],
   "depends": {
     "fabricloader": ">=0.16.10",
     "minecraft": "~1.21.1",

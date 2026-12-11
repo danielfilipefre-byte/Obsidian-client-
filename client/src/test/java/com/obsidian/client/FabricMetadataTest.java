@@ -27,6 +27,7 @@ class FabricMetadataTest {
             JsonArray entrypoints = metadata.getAsJsonObject("entrypoints").getAsJsonArray("client");
             assertEquals(1, entrypoints.size());
             assertEquals(ObsidianClient.class.getName(), entrypoints.get(0).getAsString());
+            assertEquals("obsidian-client.mixins.json", metadata.getAsJsonArray("mixins").get(0).getAsString());
             assertEquals(">=21", metadata.getAsJsonObject("depends").get("java").getAsString());
         }
     }

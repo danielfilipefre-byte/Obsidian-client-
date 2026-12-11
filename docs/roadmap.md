@@ -26,9 +26,9 @@ This roadmap is incremental; each phase should leave the branch buildable and te
 
 ## Phase 3 — client foundation and features
 
-- [ ] Add typed lifecycle/input/render events and a registration/dispatch test suite.
-- [ ] Implement configuration schema/versioning and a basic module registry.
-- [ ] Deliver HUD editor and FPS/CPS/keystrokes/armor widgets with settings and layout persistence.
+- [x] Add typed tick/input/render events and a registration/dispatch test suite.
+- [x] Implement versioned HUD configuration, validation/atomic persistence, and a cached module registry.
+- [x] Deliver a drag/snap HUD editor and FPS/CPS/keystrokes/armor widgets with color settings and layout persistence.
 - [ ] Add sprint, zoom, and perspective features with explicit keybinds and compatibility checks.
 - [ ] Test supported Fabric API and optional Sodium/Iris combinations.
 
