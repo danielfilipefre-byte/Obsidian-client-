@@ -82,7 +82,7 @@ struct XboxProperties {
 #[derive(Serialize)]
 struct XboxAuthenticateRequest {
     #[serde(rename = "Properties")]
-    properties: XboxProperties<'a>,
+    properties: XboxProperties,
     #[serde(rename = "RelyingParty")]
     relying_party: &'static str,
     #[serde(rename = "TokenType")]
