@@ -322,8 +322,9 @@ pub async fn poll_device_login(state: State<'_, AuthState>) -> Result<Option<Acc
 }
 
 #[tauri::command]
-pub async fn cancel_device_login(state: State<'_, AuthState>) {
+pub async fn cancel_device_login(state: State<'_, AuthState>) -> Result<(), String> {
     state.pending.lock().await.take();
+    Ok(())
 }
 
 async fn authenticate_minecraft_account(microsoft: MicrosoftTokenResponse) -> Result<AccountSummary, String> {
@@ -345,7 +346,9 @@ async fn authenticate_minecraft_account(microsoft: MicrosoftTokenResponse) -> Re
         .await
         .map_err(|_| "Não foi possível autenticar a conta nos serviços Xbox.".to_owned())?;
     let xbox: XboxAuthenticateResponse = response_json(xbox_response, "Xbox Live").await?;
-    let xui = xbox.display_claims.xui.first().ok_or_else(|| "A conta Xbox não retornou um identificador de usuário.".to_owned())?;
+    if xbox.display_claims.xui.is_empty() {
+        return Err("A conta Xbox não retornou um identificador de usuário.".to_owned());
+    }
 
     let xsts_request = XstsAuthenticateRequest {
         properties: XstsProperties {
