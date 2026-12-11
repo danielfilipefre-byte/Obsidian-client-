@@ -11,9 +11,9 @@ This roadmap is incremental; each phase should leave the branch buildable and te
 
 ## Phase 1 — reproducible project setup
 
-- [ ] Scaffold Tauri 2 + React/TypeScript launcher, lint/test scripts, and Rust command boundary.
-- [ ] Scaffold Fabric mod with pinned loader/API/mappings, Gradle wrapper, metadata, and a minimal load smoke test.
-- [ ] Add CI checks for UI, Rust, and client builds; document prerequisites per OS.
+- [x] Scaffold Tauri 2 + React/TypeScript launcher, lint/test scripts, and a minimal Rust command boundary.
+- [x] Scaffold the Fabric 1.21.1 mod with pinned dependencies, Gradle 8.12.1 wrapper, metadata, and a metadata/entrypoint smoke test.
+- [x] Add CI checks for UI, Rust, and client builds; document prerequisites per OS. Native builds still require CI/toolchains and were not executable in the current sandbox.
 
 ## Phase 2 — launcher fundamentals
 

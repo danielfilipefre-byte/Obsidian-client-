@@ -22,7 +22,7 @@ Shared contracts should be versioned and kept small (profile metadata and config
 
 ## 3. In-game client
 
-- **Baseline:** Fabric Loader + Fabric API + Mixin, Java 21, targeting Minecraft Java Edition 1.21.1 initially. Exact Fabric/Minecraft dependency coordinates and mappings will be pinned in the first buildable client commit.
+- **Baseline:** Fabric Loader + Fabric API + Mixin, Java 21, targeting Minecraft Java Edition 1.21.1 initially. Loader `0.16.10`, Fabric API `0.116.6+1.21.1`, Yarn `1.21.1+build.3`, Loom `1.9.2`, and Gradle `8.12.1` are pinned in the client build files/wrapper; validate that baseline in CI before expanding support.
 - **Compatibility:** add optional integrations through capability checks and documented APIs. Sodium/Iris remain responsible for world rendering. Avoid replacing their render pipeline, globally patching OpenGL, or relying on private implementation details unless a version-gated mixin is justified and tested.
 - **Features:** start with HUD editor, FPS/CPS, keystrokes, armor status, toggle sprint, smooth zoom, and perspective/free-look only where game/server rules permit. User-facing toggles must be clear; feature defaults must not create competitive or server-side advantages.
 - **Events:** use typed events and cached subscriber arrays; mutate registrations only outside dispatch. Reuse event objects for hot per-frame paths where ownership is unambiguous, avoid capturing lambdas/temporary collections in render ticks, and profile before adding primitive-specialized storage. Correctness and safe mod interoperability take precedence over theoretical zero allocation.

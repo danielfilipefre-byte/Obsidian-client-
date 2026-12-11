@@ -1,0 +1,18 @@
+[package]
+name = "obsidian-launcher"
+version = "0.1.0"
+description = "Obsidian Client desktop launcher"
+authors = ["Obsidian Client contributors"]
+edition = "2021"
+rust-version = "1.77.2"
+
+[lib]
+name = "obsidian_launcher_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2" }
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+tauri = { version = "2" }

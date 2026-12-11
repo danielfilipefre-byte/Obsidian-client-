@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "obsidian-client",
+  "version": "${version}",
+  "name": "Obsidian Client",
+  "description": "A client-side quality-of-life and HUD mod for Minecraft.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.obsidian.client.ObsidianClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
