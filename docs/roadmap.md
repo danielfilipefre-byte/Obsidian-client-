@@ -13,15 +13,16 @@ This roadmap is incremental; each phase should leave the branch buildable and te
 
 - [x] Scaffold Tauri 2 + React/TypeScript launcher, lint/test scripts, and a minimal Rust command boundary.
 - [x] Scaffold the Fabric 1.21.1 mod with pinned dependencies, Gradle 8.12.1 wrapper, metadata, and a metadata/entrypoint smoke test.
-- [x] Add CI checks for UI, Rust, and client builds; document prerequisites per OS. Native builds still require CI/toolchains and were not executable in the current sandbox.
+- [x] Add CI checks for UI, Rust, and client builds; document prerequisites per OS. Verified by GitHub Actions run `48683738592` after repairing the icon asset and Gradle repository configuration.
 
 ## Phase 2 — launcher fundamentals
 
-- [ ] Implement strict version-manifest parsing and safe path resolution.
-- [ ] Implement bounded concurrent downloads, hash/size verification, retries, atomic installation, and cancellation.
-- [ ] Add secure account flow and OS credential storage; test log redaction and account removal.
-- [ ] Resolve official launch metadata, construct JVM arguments, validate Java/memory settings, and start/monitor a profile.
-- [ ] Build accessible account/profile UI with reduced-motion support.
+- [x] Fetch the official version manifest, bound response size, validate IDs and official metadata hosts, and SHA-1-check version metadata.
+- [ ] Resolve install paths safely and implement bounded artifact downloads, retries, SHA-1/size checks, atomic installation, and cancellation.
+- [x] Implement Microsoft device-code OAuth, Xbox/Minecraft token exchange, entitlement/profile validation, account removal, and OS-keyring persistence. Live sign-in still requires a registered public client ID and platform keyring integration tests.
+- [ ] Add token refresh and integration coverage for log redaction, keyring failures, entitlement failures, and account removal.
+- [ ] Resolve all official launch metadata, construct JVM arguments, validate Java/memory settings, and start/monitor a profile.
+- [x] Add account/profile UI with reduced-motion support; login is gated until a public client ID is configured.
 
 ## Phase 3 — client foundation and features
 

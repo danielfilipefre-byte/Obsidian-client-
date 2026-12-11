@@ -19,7 +19,8 @@
     "@fontsource/dm-mono": "^5.3.1",
     "@tauri-apps/api": "^2.13.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "@tauri-apps/plugin-opener": "^2.7.3"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

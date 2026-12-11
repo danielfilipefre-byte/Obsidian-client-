@@ -2,7 +2,7 @@
 
 Obsidian Client is a planned Minecraft ecosystem with a desktop launcher and a Fabric in-game client. The project prioritizes a polished dark interface, predictable performance, and secure account/session handling.
 
-> **Project status:** Phase 1 scaffold is in place. The launcher shell and Fabric entrypoint build scaffolds exist; account authentication, game installation/launch, and in-game modules are not implemented yet. Do not use this repository to store Microsoft credentials, Minecraft assets, or proprietary game files.
+> **Project status:** Phase 2 is in progress. The launcher now has official version-manifest inspection and a Microsoft/Xbox/Minecraft device-login flow with OS-keyring storage. Sign-in needs a public Microsoft app ID in local configuration. Full game installation/launch and in-game modules are not implemented yet. Do not use this repository to store Microsoft credentials, Minecraft assets, or proprietary game files.
 
 ## Stack
 

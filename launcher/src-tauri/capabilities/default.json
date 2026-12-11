@@ -3,5 +3,5 @@
   "identifier": "default",
   "description": "Minimum permissions for the Obsidian Client window",
   "windows": ["main"],
-  "permissions": ["core:default"]
+  "permissions": ["core:default", "opener:allow-open-url"]
 }

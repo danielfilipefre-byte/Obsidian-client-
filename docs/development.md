@@ -25,7 +25,7 @@ Install the current stable Rust toolchain and the platform requirements document
 - **macOS:** Xcode Command Line Tools.
 - **Ubuntu/Debian:** `build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev patchelf libwebkit2gtk-4.1-dev`.
 
-From `launcher/`, run `npm ci` and then `npm run tauri dev`. Tauri commands are kept behind a narrow Rust invoke boundary; the webview does not receive arbitrary shell or filesystem access.
+From `launcher/`, run `npm ci` and then `npm run tauri dev`. Microsoft sign-in requires an Entra app registration that supports personal Microsoft accounts and public-client device-code flow. Copy `.env.example` to `.env`, set `VITE_MICROSOFT_CLIENT_ID` to that application's public client ID, then rebuild. Never add a client secret: the ID is public configuration. The device-code flow validates Microsoft, Xbox Live, Minecraft ownership, and the Java profile; session tokens are stored using the OS keyring. Tauri commands are kept behind a narrow Rust invoke boundary; the webview does not receive arbitrary shell or filesystem access.
 
 ## Fabric client
 
