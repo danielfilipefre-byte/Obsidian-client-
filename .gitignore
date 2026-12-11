@@ -1,0 +1,41 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.keystore
+*.jks
+
+# Node / frontend
+node_modules/
+dist/
+coverage/
+.vite/
+
+# Rust / Tauri
+**/target/
+**/gen/
+
+# Gradle / Java / Fabric
+.gradle/
+build/
+**/run/
+*.class
+*.jar
+
+# Local Minecraft data and launcher state
+.minecraft/
+.minecraft-*/
+launcher-data/
+logs/
+crash-reports/
+*.log
