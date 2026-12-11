@@ -77,11 +77,13 @@ jobs:
         working-directory: client
         run: |
           set +e
-          ./gradlew check --no-daemon --stacktrace > /tmp/gradle-check.log 2>&1
+          ./gradlew check --no-daemon --stacktrace --console=plain > /tmp/gradle-check.log 2>&1
           result=$?
           tail -n 60 /tmp/gradle-check.log
           if [ "$result" -ne 0 ]; then
-            message="$(tail -n 40 /tmp/gradle-check.log | python3 -c 'import sys; print(sys.stdin.read().replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"), end="")')"
+            diagnostic="$(grep -n -E -B 3 -A 5 'error:|cannot find symbol|What went wrong|Execution failed|FAILED|Could not resolve|BUILD FAILED' /tmp/gradle-check.log | head -n 80)"
+            if [ -z "$diagnostic" ]; then diagnostic="$(head -n 100 /tmp/gradle-check.log)"; fi
+            message="$(printf '%s\n' "$diagnostic" | python3 -c 'import sys; print(sys.stdin.read().replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"), end="")')"
             printf '::error title=Gradle check diagnostics::%s\n' "$message"
           fi
           exit "$result"
